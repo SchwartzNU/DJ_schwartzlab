@@ -20,7 +20,7 @@ classdef DGspeedtuningRunnerVC < dj.Computed
     end
     methods(Access=protected)
         function makeTuples(self, key)
-            key.analysis_name = 'DG_speed_tuning_by_cell',
+            key.analysis_name = 'DG_speed_tuning_by_cellVC',
             R = DG_speed_tuning_by_cell(key);
             sln_results.insert(R, 'Dataset','false');
             q = sln_results.DatasetDGspeedtuningbycellVC & key & 'LIMIT 1 PER source_id ORDER BY entry_time DESC';
