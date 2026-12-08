@@ -547,7 +547,7 @@ classdef Image < dj.Manual
         function match = get_db_match_nodaterestrict(file_info)
             %file_info is a struct from the 'dir' command
             if (file_info.bytes > 4294967295)
-                sprintf('image_filename="%s"', file_info.name) & ...
+                sprintf('image_filename="%s"', file_info.name)
                     %sprintf('creation_date="%s"', datestr(file_info.datenum,'yyyy-mm-dd')) & ...
                 sprintf('size_in_bytes=%d', 4294967295)
             else
