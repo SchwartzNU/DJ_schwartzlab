@@ -1,28 +1,8 @@
-function R = DG_speed_tuning_by_cell(data_group, params)
-% DG_SPEED_TUNING_BY_CELL
+function R = DG_speed_tuning_by_cellVC(data_group, params)
+% DG_SPEED_TUNING_BY_CELL_VC
 %
-% Functions similar to DG_OSI_by_cell.m without filtering speeds
-%
-% ADDITIONAL OUTPUTS VS DG_OSI_by_cell.m:
-%   peak_pref_angle_magnitude_by_condition, peak_avg_magnitude_by_condition
-%
-%
-% RESPONSE MAGNITUDE:
-%   Peak-to-peak voltage cycle_avg_amplitude
-%      (if want to test deviation from resting later? -->  magnitude = max(|peak_pos - resting|, |peak_neg - resting|)
-%   computed per direction, at each speed/halfwidth/contrast condition.
-%   Magnitude here is about how far the cell moves from baseline, which is the
-%   natural read for a speed-tuning curve.
-%
-%   peak_avg_magnitude_by_condition
-%       Mean of the per-direction magnitude across all tested directions
-%       at that condition.
-%   peak_pref_angle_magnitude_by_condition
-%       Magnitude at the TESTED direction with the largest
-%       cycle_avg_amplitude (the discrete argmax)
-%
-% params.speed_list (optional): restrict to specific speeds rather than
-% every speed present in the dataset. Default: use all speeds present.
+% Identical to DG_speed_tuning_by_cell, will use recording mode = voltage
+% clamp
 
     if nargin < 2 || ~isfield(params, 'speed_list') || isempty(params.speed_list)
         speed_list = [];  % [] => use every speed present in each dataset
@@ -36,7 +16,7 @@ function R = DG_speed_tuning_by_cell(data_group, params)
     N_datasets = datasets.count;
 
     % 2. Ask for an empty results table shaped like the template.
-    R = sln_results.table_definition_from_template('DG_speed_tuning_by_cell', N_datasets);
+    R = sln_results.table_definition_from_template('DG_speed_tuning_by_cellVC', N_datasets);
 
     % 3. Fill it in, one dataset (one row) at a time.
     for d = 1:N_datasets
